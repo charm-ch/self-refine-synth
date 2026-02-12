@@ -1,0 +1,4 @@
+{"id":"math-001","input":"Compute the value of (1+2+...+100). Provide the final number."}
+{"id":"logic-001","input":"If all bloops are razzies and some razzies are lazzies, can we conclude some bloops are lazzies? Explain."}
+{"id":"code-001","input":"Write a Python function that checks if a string is a palindrome (ignore case and non-alphanumeric)."}
+

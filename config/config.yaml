@@ -1,0 +1,29 @@
+# Global configuration for self-refine synthesis
+# This project uses the official OpenAI Python SDK, but can talk to any provider that offers
+# an OpenAI-compatible API by setting OPENAI_BASE_URL + OPENAI_API_KEY.
+provider: openai_compatible   # openai_compatible | openai
+
+# Zhipu (智谱) model name (edit to the exact model you enabled in your account)
+model: glm-4.5-air
+temperature: 0.2
+max_tokens: 1200
+
+# Refinement loop control
+max_rounds: 2                 # number of Critique->Refine iterations after the initial draft
+max_retries: 3                # per LLM call retry count
+
+# OpenAI-compatible endpoint (Zhipu/DeepSeek/vLLM/etc.)
+# Set this via environment variable OPENAI_BASE_URL.
+# Example for Zhipu (confirm with your provider console/docs): https://.../v1
+base_url: ${OPENAI_BASE_URL}  # optional; if unset, uses OpenAI default
+
+# Input/output
+data_dir: data
+seeds_file: 0_seeds.jsonl
+drafts_file: 1_drafts.jsonl
+critiques_file: 2_critiques.jsonl
+final_file: 3_final_dataset.jsonl
+
+# Logging
+log_dir: logs
+log_level: INFO
